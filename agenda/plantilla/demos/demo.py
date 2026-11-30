@@ -38,7 +38,7 @@ conf = {
     'demoReviewComments': cfg['reviews'], 'demoNames': cfg['names'],
     'demoKey': 'demo-' + cfg['id'] + '-v' + str(cfg.get('dataVersion', 1)), 'demoDensity': cfg.get('density', .05), 'demoPastDensity': .3,
     'timezone': 'America/Santiago', 'daysAhead': 30, 'slotStep': cfg.get('slotStep', 15),
-    'minNoticeMinutes': 60, 'holdMinutes': 30, 'reminderHoursBefore': 24, 'reviewDelayHours': 3,
+    'minNoticeMinutes': 60, 'holdMinutes': cfg.get('holdMinutes', 30), 'reminderHoursBefore': 24, 'reviewDelayHours': 3,
     'googleReviewUrl': '', 'services': cfg['services'], 'hours': cfg['hours'],
 }
 LIT = json.dumps(conf, ensure_ascii=False)
@@ -126,6 +126,70 @@ extra = ('<script>window.AGENDA_DEMO = true;window.DEMO_EXTRA=function(u){u=Stri
          'if(u.indexOf("/api/opiniones")===0)return Promise.resolve(' + json.dumps({"total": 23, "promedio": prom, "items": OPS}, ensure_ascii=False) + ');'
          'if(u.indexOf("/api/admin/plan")===0)return Promise.resolve(' + json.dumps(PLAN) + ');return null};</script>')
 out = rep(out, '<script>window.AGENDA_DEMO = true;</script>', extra)
+# Servicios tipo "evento" (campo "evento": true): preguntas extra al reservar y abono con datos de transferencia
+ev = cfg.get('evento')
+if ev:
+    EVJS = r'''<script>(function(){var E=__EV__;
+function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function plata(n){return "$"+Math.round(n).toLocaleString("es-CL")}
+function precio(s){var m=String(s.price||"").replace(/\D/g,"");return m?+m:0}
+window.XQ=function(s,f){if(!s||!s.evento)return"";f=f||{};var ch=(f.__ex||[]);
+ return '<div class="evbox"><h3>'+esc(E.titulo)+'</h3><div class="row2"><div class="field"><label for="ninos">'+esc(E.ninos)+'</label><input id="ninos" name="ninos" type="number" inputmode="numeric" min="1" max="'+(E.maxNinos||99)+'" required value="'+esc(f.ninos)+'"></div>'
+ +'<div class="field"><label for="adultos">'+esc(E.adultos)+' <span>(opcional)</span></label><input id="adultos" name="adultos" type="number" inputmode="numeric" min="0" value="'+esc(f.adultos)+'"></div></div>'
+ +'<div class="field"><label for="tematica">'+esc(E.tematica)+'</label><input id="tematica" name="tematica" maxlength="80" placeholder="Ej: Stitch · Martina, 6 años" value="'+esc(f.tematica)+'"></div>'
+ +'<div class="field"><label>¿Necesitas algo especial? <span>(opcional)</span></label><div class="evchips">'+E.extras.map(function(x){return '<label class="evchip"><input type="checkbox" name="extra" value="'+esc(x)+'"'+(ch.indexOf(x)>=0?" checked":"")+'><span>'+esc(x)+'</span></label>'}).join("")+'</div></div></div>'};
+window.XV=function(s,a){if(!s||!s.evento)return"";var f=document.getElementById("f");a.__ex=f?[].slice.call(f.querySelectorAll('input[name=extra]:checked')).map(function(i){return i.value}):[];
+ var n=+a.ninos;if(!n||n<1)return"Cuéntanos cuántos niños vienen.";if(E.maxNinos&&n>E.maxNinos)return"La casa recibe hasta "+E.maxNinos+" niños. Escríbenos por WhatsApp si son más.";return""};
+window.XN=function(s,a){var b={};for(var k in a)if(["ninos","adultos","tematica","extra","__ex"].indexOf(k)<0)b[k]=a[k];if(!s||!s.evento)return b;
+ var p=["Niños: "+a.ninos];if(a.adultos)p.push("Adultos: "+a.adultos);if(a.tematica)p.push("Temática: "+a.tematica);if(a.__ex&&a.__ex.length)p.push("Especial: "+a.__ex.join(", "));
+ var ab=E.abono,t=precio(s);if(ab&&t)p.push("Abono "+ab.porcentaje+"% ("+plata(t*ab.porcentaje/100)+"): pendiente");
+ b.note=p.join(" · ")+(a.note?" · "+a.note:"");return b};
+window.XA=function(s){var ab=E.abono;return !!(s&&s.evento&&ab&&precio(s))};
+window.XB=function(s,f){var ab=E.abono,t=precio(s),m=t*ab.porcentaje/100;
+ var filas=[["Titular",ab.titular],["RUT",ab.rut],["Banco",ab.banco],["Tipo de cuenta",ab.tipo],["N° de cuenta",ab.numero],["Correo",ab.correo],["Monto",plata(m)]];
+ var txt=filas.map(function(r){return r[0]+": "+r[1]}).join("\n");
+ return '<div class="abono"><div class="abtop"><span>Abono para confirmar</span><b>'+plata(m)+'</b><small>'+ab.porcentaje+'% de '+plata(t)+' · el resto se paga el día de la celebración</small></div>'
+ +'<dl>'+filas.slice(0,6).map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join("")+'</dl>'
+ +'<button type="button" class="btn ghost abcopy" data-t="'+esc(txt)+'">Copiar datos de transferencia</button>'
+ +'<p class="abnota">Tienes '+ab.plazoHoras+' horas para transferir. Si no recibimos el abono, la fecha se libera.</p>'
+ +(f&&f.ninos?'<p class="abres">'+esc(f.ninos)+' niños'+(f.adultos?' · '+esc(f.adultos)+' adultos':'')+(f.tematica?' · '+esc(f.tematica):'')+'</p>':'')
+ +'<p class="abdemo">Datos bancarios de ejemplo</p></div>'};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".abcopy");if(!b)return;var t=b.getAttribute("data-t");
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="¡Datos copiados!"},function(){b.textContent="Mantén presionado para copiar"});setTimeout(function(){b.textContent="Copiar datos de transferencia"},2500)});
+})();</script>'''.replace('__EV__', json.dumps(ev, ensure_ascii=False))
+    out = out.replace('</body>', EVJS + '\n</body>', 1)
+    out = rep(out, '<div class="field"><label for="note">Comentario <span>(opcional)</span></label>',
+              '${window.XQ?window.XQ(p.service,n):""}<div class="field"><label for="note">${p.service&&p.service.evento?"Otro comentario":"Comentario"} <span>(opcional)</span></label>')
+    out = rep(out, 'let a=Object.fromEntries(new FormData(t.target));if(!a.consent){',
+              'let a=Object.fromEntries(new FormData(t.target));if(window.XV){let __e=window.XV(p.service,a);if(__e){p.form=a;_e(__e);return}}if(!a.consent){')
+    out = rep(out, 'R("/api/bookings",{method:"POST",body:{...a,service:p.service.id',
+              'R("/api/bookings",{method:"POST",body:{...(window.XN?window.XN(p.service,a):a),service:p.service.id')
+    out = rep(out, 'Mi nombre es ${n.name}.`;S.innerHTML=`<div class="done"><div class="icon">✓</div><h2>¡Tu hora está reservada!</h2><p>Te enviamos un correo con los detalles y un enlace por si necesitas cancelar. Un día antes te llegará un recordatorio.</p>${oe()}',
+              'Mi nombre es ${n.name}.`;let __ab=window.XA&&window.XA(p.service);if(__ab)m+=" Te envío el comprobante del abono.";S.innerHTML=`<div class="done"><div class="icon">✓</div><h2>${__ab?"¡Tu fecha quedó apartada!":"¡Tu hora está reservada!"}</h2><p>${__ab?"Para dejarla confirmada, transfiere el abono y envíanos el comprobante por WhatsApp.":"Te enviamos un correo con los detalles y un enlace por si necesitas cancelar. Un día antes te llegará un recordatorio."}</p>${oe()}${__ab?window.XB(p.service,n):""}')
+    # Panel: comentario en líneas, estado "esperando abono" y botón para marcar el abono como recibido
+    out = rep(out, '<span class="k">Comentario</span><br>${p(e.note)}</p>', '<span class="k">Comentario</span><br>${p(e.note).split(" · ").join("<br>")}</p>')
+    out = rep(out, '${e.status==="pending"?"Por confirmar (esperando que confirme por correo)"', '${e.status==="pending"&&/Abono/.test(e.note||"")?"Por confirmar · esperando el abono":e.status==="pending"?"Por confirmar (esperando que confirme por correo)"')
+    out = rep(out, '${n?"":\'<button class="btn ghost small" data-c>Cancelar hora</button>\'}', '${e.status==="pending"&&/Abono/.test(e.note||"")?`<button class="btn small" onclick="window.XOK(\'${p(e.id)}\')">Abono recibido ✓</button>`:""}${n?"":\'<button class="btn ghost small" data-c>Cancelar hora</button>\'}')
+    out = out.replace('</body>', '<script>window.XOK=function(id){for(var k in localStorage){if(k.indexOf("agenda-demo-")!==0)continue;try{var d=JSON.parse(localStorage.getItem(k));var b=(d.bookings||[]).find(function(x){return x.id===id});if(b){b.status="confirmed";b.note=String(b.note||"").replace(": pendiente",": recibido ✓");localStorage.setItem(k,JSON.stringify(d));location.reload();return}}catch(e){}}}</script>\n</body>', 1)
+    out = rep(out, '<button class="btn dark" id="go">Reservar hora</button>', '<button class="btn dark" id="go">${p.service&&p.service.evento?"Apartar mi fecha":"Reservar hora"}</button>')
+    out = rep(out, 'rel="noopener">Avisar por WhatsApp</a>`', 'rel="noopener">${__ab?"Enviar comprobante por WhatsApp":"Avisar por WhatsApp"}</a>`')
+    out = out.replace('</style>', '''
+.evbox{background:color-mix(in srgb,var(--accent) 22%,#fff);border:1px solid color-mix(in srgb,var(--accent) 60%,#fff);border-radius:18px;padding:14px 14px 2px;margin:0 0 14px}
+.evbox h3{font-size:15px;margin:0 0 10px}
+.evchips{display:flex;flex-wrap:wrap;gap:8px}
+.evbox .evchips .evchip{display:inline-flex;cursor:pointer;margin:0;padding:0;line-height:1.2;font-weight:600}
+.evchip input{position:absolute;opacity:0;pointer-events:none}
+.evchip span{display:inline-block;border:1.5px solid var(--line,#ddd);background:#fff;border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:600;color:var(--text,#222);transition:.15s}
+.evchip input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.evchip input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.abono{text-align:left;border:2px dashed var(--ink);border-radius:20px;padding:16px;margin:14px 0}
+.abtop{text-align:center;margin-bottom:12px}.abtop span{display:block;font-size:13px;font-weight:700;opacity:.7;text-transform:uppercase;letter-spacing:.04em}
+.abtop b{display:block;font-size:30px;color:var(--ink);line-height:1.2}.abtop small{font-size:12.5px;opacity:.7}
+.abono dl{margin:0 0 12px;display:grid;gap:6px}.abono dl div{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-bottom:1px solid rgba(0,0,0,.06);padding-bottom:6px}
+.abono dt{opacity:.65}.abono dd{margin:0;font-weight:700;text-align:right}
+.abnota{font-size:12.5px;opacity:.75;margin:10px 0 0;text-align:center}.abres{font-size:13px;margin:6px 0 0;text-align:center;font-weight:600}
+.abdemo{font-size:11px;opacity:.5;margin:6px 0 0;text-align:center}
+</style>''', 1)
 assert 'Eileen' not in out and '74813574' not in out, 'quedaron datos de Eileen'
 os.makedirs(os.path.dirname(os.path.abspath(SALIDA)), exist_ok=True)
 open(SALIDA, 'w').write(out)
