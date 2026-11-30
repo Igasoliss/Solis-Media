@@ -136,5 +136,18 @@
   "Le cortaron a mi hijo con harta paciencia.",
   "Buen ambiente en pleno centro de Conce."
  ],
- "panel": "Panel de la barbería"
+ "panel": "Panel de la barbería",
+ "equipo": [
+  {
+   "id": "eric",
+   "nombre": "Eric Salazar",
+   "rol": "Barbero"
+  },
+  {
+   "id": "jose",
+   "nombre": "José Paz",
+   "rol": "Barbero"
+  }
+ ],
+ "equipoTitulo": "¿Con quién te quieres atender?"
 }
