@@ -33,7 +33,8 @@
    "duration": 180,
    "price": "$100.000",
    "description": "3 horas de casa exclusiva, hasta 25 niños. Incluye mesas, sillas y vajilla.",
-   "photo": "casabosque-mesas.webp"
+   "photo": "casabosque-mesas.webp",
+   "evento": true
   },
   {
    "id": "cumple-anim",
@@ -41,21 +42,24 @@
    "duration": 180,
    "price": "$140.000",
    "description": "3 horas con animador, juegos, música y pintacaritas. Hasta 25 niños.",
-   "photo": "casabosque-circo.webp"
+   "photo": "casabosque-circo.webp",
+   "evento": true
   },
   {
    "id": "babyshower",
    "name": "Baby shower o revelación",
    "duration": 180,
    "price": "$110.000",
-   "description": "Espacio decorado para tu celebración familiar."
+   "description": "Espacio decorado para tu celebración familiar.",
+   "evento": true
   },
   {
    "id": "semana",
    "name": "Celebración de semana",
    "duration": 120,
    "price": "$70.000",
-   "description": "De martes a viernes, 2 horas. Ideal para cursos y grupos pequeños."
+   "description": "De martes a viernes, 2 horas. Ideal para cursos y grupos pequeños.",
+   "evento": true
   },
   {
    "id": "decoracion",
@@ -151,5 +155,30 @@
    }
   ]
  },
- "dataVersion": 2
+ "dataVersion": 3,
+ "evento": {
+  "titulo": "Cuéntanos de tu celebración",
+  "ninos": "¿Cuántos niños vienen?",
+  "adultos": "¿Y cuántos adultos, aprox.?",
+  "maxNinos": 25,
+  "tematica": "Temática o nombre y edad del festejado (opcional)",
+  "extras": [
+   "Decoración temática",
+   "Mesa de dulces",
+   "Pintacaritas",
+   "Hora adicional",
+   "Hay niños con alergias"
+  ],
+  "abono": {
+   "porcentaje": 50,
+   "plazoHoras": 24,
+   "titular": "Casa Bosque Kids SpA",
+   "rut": "77.123.456-7",
+   "banco": "Banco Estado",
+   "tipo": "Cuenta Corriente",
+   "numero": "123456789",
+   "correo": "pagos@ejemplo.cl"
+  }
+ },
+ "holdMinutes": 1440
 }
