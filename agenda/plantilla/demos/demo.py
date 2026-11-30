@@ -36,7 +36,7 @@ if foto:
 conf = {
     'business': biz,
     'demoReviewComments': cfg['reviews'], 'demoNames': cfg['names'],
-    'demoKey': 'demo-' + cfg['id'] + '-v' + str(cfg.get('dataVersion', 1)), 'demoDensity': cfg.get('density', .05), 'demoPastDensity': .3,
+    'demoKey': 'demo-' + cfg['id'] + '-v' + str(cfg.get('dataVersion', 1)) + 's2', 'demoDensity': cfg.get('density', .05), 'demoPastDensity': .3,
     'timezone': 'America/Santiago', 'daysAhead': 30, 'slotStep': cfg.get('slotStep', 15),
     'minNoticeMinutes': 60, 'holdMinutes': cfg.get('holdMinutes', 30), 'reminderHoursBefore': 24, 'reviewDelayHours': 3,
     'googleReviewUrl': '', 'services': cfg['services'], 'hours': cfg['hours'],
@@ -190,6 +190,13 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 .abnota{font-size:12.5px;opacity:.75;margin:10px 0 0;text-align:center}.abres{font-size:13px;margin:6px 0 0;text-align:center;font-weight:600}
 .abdemo{font-size:11px;opacity:.5;margin:6px 0 0;text-align:center}
 </style>''', 1)
+# Horas de ejemplo: nunca dejar un día sin espacio para el servicio más largo (si no, aparece "No quedan horas")
+_pat = re.compile(r'for\(let (\w+) of (\w+)\.slice\(0,10\)\)for\(let (\w+) of (\w+)\.services\)for\(let (\w+) of (\w+)\(\{config:\4,date:\1,service:\3,data:(\w+)\(\)\}\)\)(.*?)token:`seed\$\{(\w+)\.seq\}`\}\)')
+def _fix(m):
+    f, cfgv, B, D, R = m.group(1), m.group(4), m.group(6), m.group(7), m.group(9)
+    return m.group(0) + f';if(!{cfgv}.services.every(z=>{B}({{config:{cfgv},date:{f},service:z,data:{D}()}}).length>=2)){R}.bookings.pop()'
+out, _n = _pat.subn(_fix, out)
+assert _n == 2, ('semilla demo', _n)
 assert 'Eileen' not in out and '74813574' not in out, 'quedaron datos de Eileen'
 os.makedirs(os.path.dirname(os.path.abspath(SALIDA)), exist_ok=True)
 open(SALIDA, 'w').write(out)
