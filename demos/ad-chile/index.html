@@ -62,24 +62,14 @@ header nav a.on:hover{text-decoration:none}
 .portada .pt{display:none}
 .portada .firma{font-weight:800;color:#C9C9D6;font-size:clamp(14px,1.2vw,17px);margin:clamp(20px,3vw,44px) 0 0}
 @media(max-width:749px){.portada{grid-template-columns:1fr}.portada .foto img{aspect-ratio:1/1;height:auto;object-position:center 20%}.portada .caja{text-align:center;padding:18px 18px 26px}.portada h1{font-size:21px;line-height:1.3}.portada p{font-size:14.5px;line-height:1.6;margin:10px 0 18px;color:rgba(255,255,255,.9)}.portada p br{display:none}.portada .pt{display:inline}.portada .pildora{font-size:13px;padding:9px 18px}.portada .firma{display:none}}
-/* cierre de año (banner de temporada) */
-.cierre{padding:56px 0 8px}
-.cierre .tarjeta{position:relative;overflow:hidden;display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center;background:linear-gradient(120deg,#F56505 0%,#FF8A2B 100%);color:#fff;border-radius:28px;padding:48px 56px;box-shadow:0 18px 40px rgba(245,101,5,.25)}
-.cierre .tarjeta::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.1)}
-.cierre .etiqueta{display:inline-block;background:var(--azul);color:#fff;font-weight:700;font-size:13px;letter-spacing:.12rem;padding:6px 14px;border-radius:999px}
-.cierre h2{font-family:Poppins,sans-serif;font-weight:800;color:#fff;font-size:44px;line-height:1.15;letter-spacing:0;margin:16px 0 14px}
-.cierre h2 span{color:var(--azul)}
-.cierre p{color:#fff;font-size:17px;line-height:1.65;margin-bottom:24px;max-width:560px}
-.cierre .pildora{background:var(--azul)}
-.cierre .pildora:hover{background:var(--azul-2)}
-.cierre .der{position:relative;z-index:1;background:#fff;color:var(--texto);border-radius:20px;padding:26px 28px}
-.cierre .cuenta{display:flex;align-items:center;gap:14px;border-bottom:1px solid #eee;padding-bottom:16px;margin-bottom:14px}
-.cierre .cuenta b{font-size:52px;line-height:1;font-weight:800;color:var(--naranjo)}
-.cierre .cuenta span{font-weight:700;color:var(--azul);line-height:1.3;font-size:16px}
-.cierre ul{list-style:none;display:grid;gap:10px}
-.cierre li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.45;color:var(--texto)}
-.cierre li svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--naranjo);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:860px){.cierre .tarjeta{grid-template-columns:1fr;gap:24px;padding:30px 22px;border-radius:20px}.cierre h2{font-size:30px}.cierre{padding:32px 0 0}.cierre p{font-size:15.5px}}
+.portada .etiqueta{display:inline-block;border:1.5px solid rgba(245,101,5,.85);color:#fff;font-size:clamp(11px,1vw,14px);font-weight:700;letter-spacing:.12rem;padding:6px 14px;border-radius:999px;margin-bottom:clamp(14px,1.6vw,24px)}
+.portada .etiqueta b{color:var(--naranjo)}
+.portada .revisar{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;margin:0 0 clamp(20px,2.4vw,34px);max-width:720px}
+.portada .revisar li{display:flex;gap:8px;align-items:center;font-size:clamp(14px,1.2vw,17px);line-height:1.4;color:#fff}
+.portada .revisar svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--naranjo);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.portada .temporada .boton{text-align:left}
+.portada .temporada p:not(.firma){max-width:36em}
+@media(max-width:749px){.portada .etiqueta .largo{display:none}.portada .temporada h1{font-size:27px}.portada .revisar{grid-template-columns:1fr;max-width:260px;margin:0 auto 20px;text-align:left}.portada .revisar li{font-size:14px}.portada .temporada .boton{text-align:center}.portada .etiqueta{margin-bottom:12px}}
 /* recupera el control */
 .recupera{color:#fff;padding:56px 0 60px}
 .recupera h2{font-family:Poppins,sans-serif;font-weight:800;color:#fff;text-align:center;font-size:40px;letter-spacing:0;line-height:1.25}
@@ -206,7 +196,20 @@ footer .creditos a{color:#fff;text-decoration:underline}
 
 <section class="portada puntos">
   <div class="foto"><img src="adolfo-portada.webp" width="1200" height="1605" alt="Adolfo Gómez, fundador de AD Chile"></div>
-  <div class="caja">
+  <div class="caja temporada" id="cierre">
+    <span class="etiqueta">CIERRE DE AÑO 2026 · <b id="dias">31</b> <span id="dtxt">días</span><span class="largo"> para cerrar el año</span></span>
+    <h1>Cierra el año<br><span>sin sorpresas.</span></h1>
+    <p>Lo que hagas antes del 31 de diciembre define cuánto pagarás en la Operación Renta 2027. Revisamos tus números a tiempo para que decidas con información, no en abril.</p>
+    <ul class="revisar">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Retiros de socios y reinversión</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Facturas y gastos del año</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Beneficios tributarios disponibles</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Remuneraciones y finiquitos</li>
+    </ul>
+    <div class="boton"><a class="pildora wa" href="#" data-msg="Hola, quiero revisar el cierre de año de mi empresa con AD Chile">QUIERO REVISAR MI CIERRE</a></div>
+    <p class="firma">ADOLFO GÓMEZ</p>
+  </div>
+  <div class="caja" id="portada-fija" hidden>
     <h1>Que el SII no te quite el sueño<br><span>Ningún mes.</span></h1>
     <p>AD Chile toma completa tu área tributaria y contable — F29, F22, Tesorería y más<span class="pt">.</span> <br>Con 20 años de respaldo, siempre al día.</p>
     <div class="boton"><a class="pildora wa" href="#">QUIERO MI DIAGNÓSTICO TRIBUTARIO</a></div>
@@ -214,27 +217,6 @@ footer .creditos a{color:#fff;text-decoration:underline}
   </div>
 </section>
 
-<section class="cierre" id="cierre">
-  <div class="ancho">
-    <div class="tarjeta">
-      <div class="izq">
-        <span class="etiqueta">CIERRE DE AÑO 2026</span>
-        <h2>Cierra el año <span>sin sorpresas</span></h2>
-        <p>Lo que hagas antes del 31 de diciembre define cuánto pagarás en la Operación Renta 2027. Revisamos tus números a tiempo para que decidas con información, no en abril.</p>
-        <a class="pildora wa" href="#" data-msg="Hola, quiero revisar el cierre de año de mi empresa con AD Chile">QUIERO REVISAR MI CIERRE</a>
-      </div>
-      <div class="der">
-        <div class="cuenta" id="cuenta"><b id="dias">31</b><span>días para cerrar el año</span></div>
-        <ul>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Retiros de socios y reinversión</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Facturas y gastos del año en orden</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Beneficios tributarios que aún puedes usar</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Remuneraciones y finiquitos al día</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
 <section class="texto">
   <div class="ancho">
     <h2>¿Envías tus declaraciones cruzando los dedos?</h2>
@@ -392,10 +374,10 @@ const act=()=>{const w=cs[0].offsetWidth+15,i=Math.round(L.scrollLeft/w);[...P.c
 L.addEventListener('scroll',act,{passive:true});act();
 const ir=d=>{const i=Math.max(0,Math.min(cs.length-1,act()+d));L.scrollTo({left:cs[i].offsetLeft-L.offsetLeft-(L.offsetWidth-cs[i].offsetWidth)/2,behavior:'smooth'})};
 document.querySelector('.ctrl .ant').onclick=()=>ir(-1);document.querySelector('.ctrl .sig').onclick=()=>ir(1);
-// Cuenta regresiva del banner de cierre; se oculta solo después del 31 de diciembre de 2026
-(()=>{const fin=new Date('2027-01-01T00:00:00-03:00'),d=Math.ceil((fin-new Date())/864e5);const sec=document.getElementById('cierre');
-if(d<=0){sec.remove();return}document.getElementById('dias').textContent=d;
-if(d===1)document.querySelector('#cuenta span').textContent="día para cerrar el año";})();
+// Portada de temporada "Cierre de año": se muestra hasta el 31 de diciembre de 2026; desde el 1 de enero vuelve la portada fija
+(()=>{const fin=new Date('2027-01-01T00:00:00-03:00'),d=Math.ceil((fin-new Date())/864e5);
+if(d<=0){document.getElementById('cierre').remove();document.getElementById('portada-fija').hidden=false;return}
+document.getElementById('dias').textContent=d;if(d===1)document.getElementById('dtxt').textContent='día';})();
 </script>
 </body>
 </html>
