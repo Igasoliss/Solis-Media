@@ -89,6 +89,29 @@ header nav a.on:hover{text-decoration:none}
 .beneficios h3{margin-bottom:6px}
 .beneficios p{font-size:15px;line-height:1.6}
 @media(max-width:749px){.recupera{padding:40px 0 44px}.sellos{margin:16px 0 26px;gap:8px}.sellos span{font-size:13px;padding:7px 14px;text-align:center}.beneficios{grid-template-columns:1fr;gap:22px;margin-bottom:28px;padding:0 6px}.beneficios article{column-gap:14px}.beneficios .ico{width:44px;height:44px}.beneficios .ico svg{width:22px;height:22px}.beneficios h3{font-size:16.5px;margin-bottom:4px}.beneficios p{font-size:14px}.recupera .pildora{font-size:13px;padding:9px 18px}}
+/* texto enriquecido */
+.texto{text-align:center;padding:40px 0 52px}
+.texto h2{font-size:var(--h2);margin-bottom:24px}
+.texto p{max-width:1150px;margin:0 auto 14px}
+@media(max-width:749px){.texto h2{font-size:26px}.texto{padding:36px 0 40px}}
+/* servicios */
+.servicios{padding:80px 0 70px}
+.servicios .ancho{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center;max-width:1200px}
+.servicios .intro h2{font-size:var(--h2);margin-bottom:18px}
+.servicios .intro p{margin-bottom:28px}
+.filas{display:grid}
+.fila{display:grid;grid-template-columns:56px 1fr auto;gap:22px;align-items:center;padding:26px 6px;border-bottom:1px solid #E6E8F0;text-decoration:none;transition:padding .2s,background .2s}
+.fila:first-child{border-top:1px solid #E6E8F0}
+.fila img{width:56px;height:56px}
+.fila h3{margin-bottom:4px}
+.fila p{font-size:15px;line-height:1.6}
+.fila .ir{font-size:24px;color:var(--naranjo);transition:transform .2s}
+.fila:hover{background:#F8F9FC;padding-left:14px}
+.fila:hover .ir{transform:translateX(4px)}
+@media(max-width:860px){.servicios{padding:46px 0 40px}.servicios .ancho{grid-template-columns:1fr;gap:26px}.servicios .intro{text-align:center}.servicios .intro h2{font-size:26px}.servicios .intro .pildora{display:none}.fila{grid-template-columns:44px 1fr auto;gap:14px;padding:20px 4px}.fila img{width:44px;height:44px}.fila p{font-size:14px}}
+.pasos-titulo{text-align:center;padding:30px 0 40px}
+.pasos-titulo h2{font-size:var(--h2)}
+@media(max-width:749px){.pasos-titulo h2{font-size:26px}.pasos-titulo{padding:20px 0 24px}}
 /* 3 pasos (línea de tiempo) */
 .tres-pasos{padding:10px 0 70px}
 .tres-pasos ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;max-width:1100px;margin:0 auto 44px;position:relative}
@@ -232,32 +255,32 @@ footer .creditos a{color:#fff;text-decoration:underline}
   </div>
 </section>
 
-<section class="texto" id="servicios">
+<section class="servicios" id="servicios">
   <div class="ancho">
-    <h2>Nuestros servicios</h2>
-    <p>AD Chile no es solo un contador que registra y declara, sino una gerencia externa de contabilidad: un equipo que toma el desarrollo completo de tu área tributaria y contable, con acompañamiento permanente durante toda la vigencia de tu servicio.</p>
+    <div class="intro">
+      <h2>Nuestros servicios</h2>
+      <p>AD Chile no es solo un contador que registra y declara, sino una gerencia externa de contabilidad: un equipo que toma el desarrollo completo de tu área tributaria y contable, con acompañamiento permanente durante toda la vigencia de tu servicio.</p>
+      <a class="pildora wa" href="#">CONVERSEMOS</a>
+    </div>
+    <div class="filas">
+      <a class="fila wa" href="#" data-msg="Hola, quiero información sobre los Planes Mensuales de AD Chile">
+        <img src="icono-planes.svg" alt="" width="56" height="56">
+        <div><h3>Planes Mensuales</h3><p>Plan adaptado a tu empresa, con acompañamiento permanente: somos tu gerencia externa de contabilidad, optimizando tus beneficios.</p></div>
+        <span class="ir" aria-hidden="true">→</span>
+      </a>
+      <a class="fila wa" href="#" data-msg="Hola, necesito ayuda con un trámite puntual">
+        <img src="icono-tramites.svg" alt="" width="56" height="56">
+        <div><h3>Solución de trámites puntuales</h3><p>Resolución rápida de trámites urgentes: facturación, peticiones ante el SII y más.</p></div>
+        <span class="ir" aria-hidden="true">→</span>
+      </a>
+      <a class="fila wa" href="#" data-msg="Hola, quiero crear mi empresa con AD Chile">
+        <img src="icono-empresa.svg" alt="" width="56" height="56">
+        <div><h3>Creación de empresa</h3><p>Formalizamos tu empresa: escritura, inicio de actividades, RUT y régimen tributario, para que quedes operativo y facturando.</p></div>
+        <span class="ir" aria-hidden="true">→</span>
+      </a>
+    </div>
   </div>
 </section>
-
-<div class="ancho">
-  <div class="servicios">
-    <a class="servicio wa" href="#" data-msg="Hola, quiero información sobre los Planes Mensuales de AD Chile">
-      <img src="icono-planes.svg" alt="" width="70" height="70">
-      <h3>Planes Mensuales</h3>
-      <p>Plan adaptado a tu empresa, con acompañamiento permanente: somos tu gerencia externa de contabilidad, optimizando tus beneficios.</p>
-    </a>
-    <a class="servicio wa" href="#" data-msg="Hola, necesito ayuda con un trámite puntual">
-      <img src="icono-tramites.svg" alt="" width="70" height="70">
-      <h3>Solución de trámites puntuales</h3>
-      <p>Resolución rápida de trámites urgentes: facturación, peticiones ante el SII y más.</p>
-    </a>
-    <a class="servicio wa" href="#" data-msg="Hola, quiero crear mi empresa con AD Chile">
-      <img src="icono-empresa.svg" alt="" width="70" height="70">
-      <h3>Creación de empresa</h3>
-      <p>Formalizamos tu empresa: escritura, inicio de actividades, RUT y régimen tributario, para que quedes operativo y facturando.</p>
-    </a>
-  </div>
-</div>
 
 <section class="pasos-titulo">
   <div class="ancho"><h2>Así de fácil es comenzar a trabajar con AD Chile, Sólo 3 pasos</h2></div>
