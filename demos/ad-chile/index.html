@@ -23,12 +23,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--texto);letter-spac
 .demo{background:#121212;color:#fff;font-size:12px;text-align:center;padding:6px 12px;letter-spacing:0;line-height:1.5}
 .demo a{color:#FFB37E}
 /* franja */
-.franja{background:var(--azul);color:#fff;overflow:hidden;white-space:nowrap;font-size:20px;line-height:1;padding:15px 0}
-.franja div{display:inline-block;animation:corre 30s linear infinite}
-.franja span{display:inline-block;padding:0 50px}
-@keyframes corre{to{transform:translateX(-50%)}}
-@media(max-width:749px){.franja{font-size:15px;padding:8px 0}}
-@media(prefers-reduced-motion:reduce){.franja div{animation:none}}
+.franja{background:var(--azul);color:#fff;text-align:center;font-size:16px;line-height:1.4;padding:12px 15px}
+.franja i{font-style:normal;color:var(--naranjo);margin:0 6px}
+@media(max-width:749px){.franja{font-size:11px;letter-spacing:.03rem;padding:8px 10px}.franja .extra{display:none}}
 /* cabecera */
 header{background:#fff;position:sticky;top:0;z-index:10}
 header .ancho{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-top:22px;padding-bottom:22px}
@@ -127,10 +124,7 @@ footer .creditos a{color:#fff;text-decoration:underline}
 
 <div class="demo">Vista previa preparada por <a href="https://solismedia.cl" target="_blank" rel="noopener">Solís Media</a> · el WhatsApp es de prueba</div>
 
-<div class="franja" aria-hidden="true"><div>
-  <span>- GERENCIA DE CONTABILIDAD EXTERNA PARA EMPRESAS -</span><span>- ASESORÍA TRIBUTARIA -</span><span>- RRHH -</span><span>- GERENCIA DE CONTABILIDAD EXTERNA PARA EMPRESAS -</span><span>- ASESORÍA TRIBUTARIA -</span><span>- RRHH -</span>
-  <span>- GERENCIA DE CONTABILIDAD EXTERNA PARA EMPRESAS -</span><span>- ASESORÍA TRIBUTARIA -</span><span>- RRHH -</span><span>- GERENCIA DE CONTABILIDAD EXTERNA PARA EMPRESAS -</span><span>- ASESORÍA TRIBUTARIA -</span><span>- RRHH -</span>
-</div></div>
+<div class="franja">GERENCIA DE CONTABILIDAD EXTERNA PARA EMPRESAS<span class="extra"><i> · </i>ASESORÍA TRIBUTARIA<i> · </i>RRHH</span></div>
 
 <header>
   <div class="ancho">
