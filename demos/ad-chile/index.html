@@ -71,18 +71,23 @@ header nav a.on:hover{text-decoration:none}
 .portada .temporada p:not(.firma){max-width:36em}
 @media(max-width:749px){.portada .etiqueta .largo{display:none}.portada .temporada h1{font-size:27px}.portada .revisar{grid-template-columns:1fr;max-width:260px;margin:0 auto 20px;text-align:left}.portada .revisar li{font-size:14px}.portada .temporada .boton{text-align:center}.portada .etiqueta{margin-bottom:12px}}
 /* recupera el control */
-.recupera{color:#fff;padding:56px 0 60px}
-.recupera h2{font-family:Poppins,sans-serif;font-weight:800;color:#fff;text-align:center;font-size:40px;letter-spacing:0;line-height:1.25}
-.recupera h2 span{color:var(--naranjo)}
-.recupera .bajada{text-align:center;font-size:18px;line-height:1.6;margin:22px 0 40px;color:rgba(255,255,255,.92)}
-.recupera .bajada i{font-style:normal;color:var(--naranjo);font-weight:800;font-size:24px;line-height:1;margin-right:8px;vertical-align:-2px}
-.recupera .bajada b{color:#fff}
-.recupera .items{display:grid;grid-template-columns:1fr 1fr;gap:36px 70px;max-width:1150px;margin:0 auto 44px}
-.recupera .item{display:flex;gap:14px;align-items:flex-start}
-.chk{width:34px;height:34px;flex:none;fill:none;stroke:var(--naranjo);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-top:-2px}
-.recupera .item b{display:block;font-weight:800;font-size:19px;color:#fff;margin-bottom:6px;line-height:1.35}
-.recupera .item span{display:block;font-size:17px;line-height:1.6;color:rgba(255,255,255,.92)}
-@media(max-width:749px){.recupera{padding:30px 0 34px}.recupera h2{font-size:24px}.recupera .bajada{font-size:14px;text-align:left;margin:14px 0 24px}.recupera .bajada i{font-size:18px;margin-right:4px}.recupera .items{grid-template-columns:1fr;gap:18px;margin-bottom:28px}.chk{width:24px;height:24px;margin-top:1px}.recupera .item{gap:8px}.recupera .item b{font-size:17px;margin-bottom:2px}.recupera .item span{font-size:14px;line-height:1.5}.recupera .pildora{font-size:13px;padding:9px 18px}}
+.recupera{background:#F4F5FA;padding:70px 0 72px}
+.recupera h2{font-family:Poppins,sans-serif;font-weight:800;color:var(--azul);text-align:center;font-size:clamp(26px,3.2vw,42px);letter-spacing:0;line-height:1.2}
+.recupera h2 span{color:var(--naranjo);white-space:nowrap}
+.sellos{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px auto 44px}
+.sellos span{background:#fff;border:1px solid #E3E5F0;border-radius:999px;padding:8px 18px;font-size:15px;line-height:1.4;color:var(--suave)}
+.sellos b{color:var(--azul)}
+.beneficios{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:44px}
+.beneficios article{background:#fff;border-radius:22px;padding:26px 24px 28px;box-shadow:0 10px 30px rgba(5,13,99,.07);border-top:4px solid var(--azul);transition:transform .2s,box-shadow .2s}
+.beneficios article:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(5,13,99,.12);border-top-color:var(--naranjo)}
+.beneficios .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.beneficios .ico{width:54px;height:54px;border-radius:16px;background:var(--azul);display:grid;place-items:center}
+.beneficios .ico svg{width:28px;height:28px;fill:none;stroke:var(--naranjo);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.beneficios small{font-weight:800;font-size:28px;line-height:1;color:#E6E8F2;letter-spacing:0}
+.beneficios h3{font-family:Poppins,sans-serif;font-weight:700;font-size:18px;line-height:1.35;color:var(--azul);letter-spacing:0;margin-bottom:8px}
+.beneficios p{font-size:15px;line-height:1.6}
+@media(max-width:1000px){.beneficios{grid-template-columns:1fr 1fr}}
+@media(max-width:749px){.recupera{padding:40px 0 44px}.sellos{margin:16px 0 26px;gap:8px}.sellos span{font-size:13px;padding:7px 14px;text-align:center}.beneficios{grid-template-columns:1fr;gap:14px;margin-bottom:28px;padding:0 6px}.beneficios article{padding:20px 18px 22px;display:grid;grid-template-columns:auto 1fr;column-gap:14px}.beneficios .top{grid-row:span 2;margin:0}.beneficios small{display:none}.beneficios .ico{width:46px;height:46px;border-radius:14px}.beneficios h3{font-size:16.5px;margin-bottom:4px}.beneficios p{font-size:14px}.recupera .pildora{font-size:13px;padding:9px 18px}}
 /* 3 pasos */
 .tres-pasos{padding:24px 0 70px}
 .tres-pasos ol{list-style:none;display:flex;align-items:center;gap:22px;max-width:1300px;margin:0 auto 46px}
@@ -225,15 +230,18 @@ footer .creditos a{color:#fff;text-decoration:underline}
   </div>
 </section>
 
-<section class="recupera puntos">
+<section class="recupera">
   <div class="ancho">
     <h2>Recupera el control con <span>AD Chile</span></h2>
-    <p class="bajada"><i>›</i><b>20 años de experiencia</b> asesorando a empresas.<br><i>›</i><b>Sin promesas a ciegas,</b> el ahorro se cuantifica en tu diagnóstico.</p>
-    <div class="items">
-      <div class="item"><svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><div><b>Cumplimiento óptimo, mes a mes</b><span>Formularios bien declarados bajo la norma legal vigente, F29 y F22 al día, cifras reales.</span></div></div>
-      <div class="item"><svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><div><b>Un contador que sí responde</b><span>Sabemos que la mayoría desaparece justo cuando más los necesitas. Aquí tienes respuesta real ante cualquier duda o requerimiento tributario.</span></div></div>
-      <div class="item"><svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><div><b>Decisiones acompañadas</b><span>AD Chile te acompaña para que decidas basado en tus números, no a ciegas, conociendo el efecto tributario antes de actuar, no lamentándolo en abril.</span></div></div>
-      <div class="item"><svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><div><b>Beneficios tributarios a tu favor</b><span>Velamos por que tu empresa y sus socios aprovechen los beneficios que la ley permite.</span></div></div>
+    <div class="sellos">
+      <span><b>20 años</b> asesorando a empresas</span>
+      <span><b>Sin promesas a ciegas:</b> el ahorro se cuantifica en tu diagnóstico</span>
+    </div>
+    <div class="beneficios">
+      <article><div class="top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8.5 14.5l2.2 2.2 4.8-4.8"/></svg></span><small>01</small></div><h3>Cumplimiento óptimo, mes a mes</h3><p>Formularios bien declarados bajo la norma legal vigente, F29 y F22 al día, cifras reales.</p></article>
+      <article><div class="top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V17.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z"/><path d="M7.5 10h9M7.5 13.5h6"/></svg></span><small>02</small></div><h3>Un contador que sí responde</h3><p>Sabemos que la mayoría desaparece justo cuando más los necesitas. Aquí tienes respuesta real ante cualquier duda o requerimiento tributario.</p></article>
+      <article><div class="top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 19.5l5-5 4 3.5 8-9"/><path d="M15 9h5.5v5.5"/><path d="M3.5 4.5v15h17"/></svg></span><small>03</small></div><h3>Decisiones acompañadas</h3><p>Decides basado en tus números, no a ciegas, conociendo el efecto tributario antes de actuar, no lamentándolo en abril.</p></article>
+      <article><div class="top"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l7.5 3v6c0 4.6-3.2 8.2-7.5 9.4-4.3-1.2-7.5-4.8-7.5-9.4v-6z"/><path d="M12 7.5v9M14.5 9.3c-.5-.7-1.4-1.1-2.5-1.1-1.5 0-2.6.8-2.6 1.9 0 2.6 5.2 1.4 5.2 4 0 1.1-1.1 1.9-2.6 1.9-1.2 0-2.2-.5-2.7-1.3"/></svg></span><small>04</small></div><h3>Beneficios tributarios a tu favor</h3><p>Velamos por que tu empresa y sus socios aprovechen los beneficios que la ley permite.</p></article>
     </div>
     <div class="centro"><a class="pildora wa" href="#">SOLICITA TU DIAGNÓSTICO TRIBUTARIO</a></div>
   </div>
