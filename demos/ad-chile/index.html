@@ -50,13 +50,18 @@ header nav a.on:hover{text-decoration:none}
 .pildora:hover{transform:translateY(-2px);background:#ff7a1f}
 .centro{text-align:center}
 .puntos{background-color:var(--azul);background-image:radial-gradient(rgba(255,255,255,.07) 2px,transparent 2.5px);background-size:26px 26px}
-/* portada celular */
-.portada-cel img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 20%}
-.portada-cel .caja{background:var(--azul);color:#fff;text-align:center;padding:18px 18px 26px}
-.portada-cel h1{font-family:Poppins,sans-serif;font-weight:800;color:#fff;font-size:21px;line-height:1.3;letter-spacing:0}
-.portada-cel h1 span{color:var(--naranjo)}
-.portada-cel p{font-size:14.5px;line-height:1.6;margin:10px 0 18px;color:rgba(255,255,255,.9)}
-.portada-cel .pildora{font-size:13px;padding:9px 18px}
+/* portada */
+.portada{display:grid;grid-template-columns:31.35% 1fr;color:#fff}
+.portada .foto img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.portada .caja{padding:clamp(30px,5.5vw,90px) clamp(24px,5vw,90px);align-self:center}
+.portada h1{font-family:Poppins,sans-serif;font-weight:800;color:#fff;font-size:clamp(28px,3.4vw,50px);line-height:1.35;letter-spacing:0}
+.portada h1 span{color:var(--naranjo)}
+.portada p{font-size:clamp(16px,1.55vw,22px);line-height:1.55;margin:clamp(14px,2vw,30px) 0;color:#fff;letter-spacing:.04rem;max-width:31em}
+.portada .boton{text-align:center;max-width:960px}
+.portada .pildora{font-size:clamp(14px,1.3vw,19px);padding:10px 26px}
+.portada .pt{display:none}
+.portada .firma{font-weight:800;color:#C9C9D6;font-size:clamp(14px,1.2vw,17px);margin:clamp(20px,3vw,44px) 0 0}
+@media(max-width:749px){.portada{grid-template-columns:1fr}.portada .foto img{aspect-ratio:1/1;height:auto;object-position:center 20%}.portada .caja{text-align:center;padding:18px 18px 26px}.portada h1{font-size:21px;line-height:1.3}.portada p{font-size:14.5px;line-height:1.6;margin:10px 0 18px;color:rgba(255,255,255,.9)}.portada p br{display:none}.portada .pt{display:inline}.portada .pildora{font-size:13px;padding:9px 18px}.portada .firma{display:none}}
 /* recupera el control */
 .recupera{color:#fff;padding:56px 0 60px}
 .recupera h2{font-family:Poppins,sans-serif;font-weight:800;color:#fff;text-align:center;font-size:40px;letter-spacing:0;line-height:1.25}
@@ -176,15 +181,13 @@ footer .creditos a{color:#fff;text-decoration:underline}
   </div>
 </header>
 
-<a class="banner wa solo-pc" href="#" aria-label="Quiero mi diagnóstico tributario">
-  <img src="hero-pc.webp" width="2560" height="1070" alt="Que el SII no te quite el sueño. Ningún mes. AD Chile toma completa tu área tributaria y contable: F29, F22, Tesorería y más. Con 20 años de respaldo, siempre al día. Adolfo Gómez.">
-</a>
-<section class="portada-cel solo-cel">
-  <img src="adolfo-portada.webp" width="900" height="1200" alt="Adolfo Gómez, fundador de AD Chile">
+<section class="portada puntos">
+  <div class="foto"><img src="adolfo-portada.webp" width="1200" height="1605" alt="Adolfo Gómez, fundador de AD Chile"></div>
   <div class="caja">
     <h1>Que el SII no te quite el sueño<br><span>Ningún mes.</span></h1>
-    <p>AD Chile toma completa tu área tributaria y contable: F29, F22, Tesorería y más. Con 20 años de respaldo, siempre al día.</p>
-    <a class="pildora wa" href="#">QUIERO MI DIAGNÓSTICO TRIBUTARIO</a>
+    <p>AD Chile toma completa tu área tributaria y contable — F29, F22, Tesorería y más<span class="pt">.</span> <br>Con 20 años de respaldo, siempre al día.</p>
+    <div class="boton"><a class="pildora wa" href="#">QUIERO MI DIAGNÓSTICO TRIBUTARIO</a></div>
+    <p class="firma">ADOLFO GÓMEZ</p>
   </div>
 </section>
 
