@@ -182,6 +182,20 @@ footer .ig{display:inline-block;margin-top:24px}
 footer .ig svg{width:22px;height:22px;fill:#fff}
 footer .creditos{border-top:1px solid rgba(255,255,255,.08);margin-top:40px;padding-top:20px;font-size:13px;color:rgba(255,255,255,.7)}
 footer .creditos a{color:#fff;text-decoration:underline}
+/* ajustes celular */
+@media(max-width:749px){
+body{font-size:15.5px;line-height:1.65;letter-spacing:.03rem}
+.portada .foto img{aspect-ratio:5/4;object-position:center 18%}
+.texto p,.servicios .intro p,.porque p{font-size:15.5px;line-height:1.65}
+.fila{grid-template-columns:44px 1fr}.fila .ir{display:none}
+.porque .foto img{aspect-ratio:4/3;object-fit:cover;object-position:center 15%;width:100%}
+.porque .txt{text-align:left;padding:14px 8px 0}
+.porque h2{text-align:center}
+.porque ul{list-style:none;padding:0;display:grid;gap:12px;margin-top:18px}
+.porque li{background:#F4F5FA;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.55}
+.porque li strong{display:block;color:var(--azul)}.porque li br{display:none}
+.casos h2,.faq h2,.contacto h2{font-size:26px}
+}
 /* whatsapp flotante */
 .wsp{position:fixed;right:16px;bottom:16px;z-index:20;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.25)}
 .wsp svg{width:30px;height:30px;fill:#fff}
