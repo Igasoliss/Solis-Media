@@ -44,6 +44,42 @@ header nav a.on:hover{text-decoration:none}
 /* banners */
 .banner{display:block}
 .banner img{width:100%}
+.solo-cel{display:none}
+@media(max-width:749px){.solo-pc{display:none}.solo-cel{display:block}}
+.pildora{display:inline-block;background:var(--naranjo);color:#fff;text-decoration:none;border-radius:999px;padding:10px 30px;font-size:17px;letter-spacing:.04rem;line-height:1.4;transition:transform .15s,background .15s}
+.pildora:hover{transform:translateY(-2px);background:#ff7a1f}
+.centro{text-align:center}
+.puntos{background-color:var(--azul);background-image:radial-gradient(rgba(255,255,255,.07) 2px,transparent 2.5px);background-size:26px 26px}
+/* portada celular */
+.portada-cel img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 20%}
+.portada-cel .caja{background:var(--azul);color:#fff;text-align:center;padding:18px 18px 26px}
+.portada-cel h1{font-family:Poppins,sans-serif;font-weight:800;color:#fff;font-size:21px;line-height:1.3;letter-spacing:0}
+.portada-cel h1 span{color:var(--naranjo)}
+.portada-cel p{font-size:14.5px;line-height:1.6;margin:10px 0 18px;color:rgba(255,255,255,.9)}
+.portada-cel .pildora{font-size:13px;padding:9px 18px}
+/* recupera el control */
+.recupera{color:#fff;padding:56px 0 60px}
+.recupera h2{font-family:Poppins,sans-serif;font-weight:800;color:#fff;text-align:center;font-size:40px;letter-spacing:0;line-height:1.25}
+.recupera h2 span{color:var(--naranjo)}
+.recupera .bajada{text-align:center;font-size:18px;line-height:1.6;margin:22px 0 40px;color:rgba(255,255,255,.92)}
+.recupera .bajada i{font-style:normal;color:var(--naranjo);font-weight:800;font-size:24px;line-height:1;margin-right:8px;vertical-align:-2px}
+.recupera .bajada b{color:#fff}
+.recupera .items{display:grid;grid-template-columns:1fr 1fr;gap:36px 70px;max-width:1150px;margin:0 auto 44px}
+.recupera .item{display:flex;gap:14px;align-items:flex-start}
+.chk{width:34px;height:34px;flex:none;fill:none;stroke:var(--naranjo);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-top:-2px}
+.recupera .item b{display:block;font-weight:800;font-size:19px;color:#fff;margin-bottom:6px;line-height:1.35}
+.recupera .item span{display:block;font-size:17px;line-height:1.6;color:rgba(255,255,255,.92)}
+@media(max-width:749px){.recupera{padding:30px 0 34px}.recupera h2{font-size:24px}.recupera .bajada{font-size:14px;text-align:left;margin:14px 0 24px}.recupera .bajada i{font-size:18px;margin-right:4px}.recupera .items{grid-template-columns:1fr;gap:18px;margin-bottom:28px}.chk{width:24px;height:24px;margin-top:1px}.recupera .item{gap:8px}.recupera .item b{font-size:17px;margin-bottom:2px}.recupera .item span{font-size:14px;line-height:1.5}.recupera .pildora{font-size:13px;padding:9px 18px}}
+/* 3 pasos */
+.tres-pasos{padding:24px 0 70px}
+.tres-pasos ol{list-style:none;display:flex;align-items:center;gap:22px;max-width:1300px;margin:0 auto 46px}
+.tres-pasos li{flex:1;align-self:stretch;background:var(--azul);color:#fff;border-radius:20px;padding:34px 22px 40px;display:flex;flex-direction:column}
+.tres-pasos .cab{display:flex;align-items:center;justify-content:center;gap:14px;min-height:118px;margin-bottom:26px}
+.tres-pasos .num{flex:none;width:44px;height:44px;border-radius:50%;border:2.5px solid var(--naranjo);color:var(--naranjo);display:grid;place-items:center;font-size:24px;line-height:1}
+.tres-pasos .cab b{font-weight:800;font-size:29px;line-height:1.25;text-align:center}
+.tres-pasos li p{text-align:center;font-size:17px;line-height:1.6;color:rgba(255,255,255,.95)}
+.flecha{width:34px;height:34px;flex:none;fill:none;stroke:var(--azul);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:749px){.tres-pasos{padding:4px 0 36px}.tres-pasos ol{flex-direction:column;gap:6px;margin-bottom:20px}.tres-pasos li{width:100%;padding:14px 14px 16px;border-radius:10px}.tres-pasos .cab{min-height:0;margin-bottom:6px;position:relative;justify-content:center}.tres-pasos .num{position:absolute;left:0;top:-2px;width:26px;height:26px;font-size:15px;border-width:1.5px}.tres-pasos .cab b{font-size:19px;padding:0 26px}.tres-pasos li p{font-size:14px;line-height:1.5}.flecha{width:16px;height:16px;transform:rotate(90deg);stroke-width:4}.tres-pasos .pildora{font-size:13px;padding:7px 40px;border-radius:6px}}
 /* texto enriquecido */
 .texto{text-align:center;padding:40px 0 52px}
 .texto h2{font-size:calc(2.4rem*1.13);margin-bottom:24px}
@@ -140,12 +176,17 @@ footer .creditos a{color:#fff;text-decoration:underline}
   </div>
 </header>
 
-<a class="banner wa" href="#" aria-label="Quiero mi diagnóstico tributario">
-  <picture>
-    <source media="(max-width:749px)" srcset="hero-cel.webp">
-    <img src="hero-pc.webp" width="2560" height="1070" alt="Que el SII no te quite el sueño. Ningún mes. AD Chile toma completa tu área tributaria y contable: F29, F22, Tesorería y más. Con 20 años de respaldo, siempre al día. Adolfo Gómez.">
-  </picture>
+<a class="banner wa solo-pc" href="#" aria-label="Quiero mi diagnóstico tributario">
+  <img src="hero-pc.webp" width="2560" height="1070" alt="Que el SII no te quite el sueño. Ningún mes. AD Chile toma completa tu área tributaria y contable: F29, F22, Tesorería y más. Con 20 años de respaldo, siempre al día. Adolfo Gómez.">
 </a>
+<section class="portada-cel solo-cel">
+  <img src="adolfo-portada.webp" width="900" height="1200" alt="Adolfo Gómez, fundador de AD Chile">
+  <div class="caja">
+    <h1>Que el SII no te quite el sueño<br><span>Ningún mes.</span></h1>
+    <p>AD Chile toma completa tu área tributaria y contable: F29, F22, Tesorería y más. Con 20 años de respaldo, siempre al día.</p>
+    <a class="pildora wa" href="#">QUIERO MI DIAGNÓSTICO TRIBUTARIO</a>
+  </div>
+</section>
 
 <section class="texto">
   <div class="ancho">
@@ -155,12 +196,19 @@ footer .creditos a{color:#fff;text-decoration:underline}
   </div>
 </section>
 
-<a class="banner wa" href="#" aria-label="Solicita tu diagnóstico tributario">
-  <picture>
-    <source media="(max-width:749px)" srcset="control-cel.webp">
-    <img src="control-pc.webp" width="2048" height="1000" loading="lazy" alt="Recupera el control con AD Chile. 20 años de experiencia asesorando a empresas. Cumplimiento óptimo mes a mes, un contador que sí responde, decisiones acompañadas y beneficios tributarios a tu favor.">
-  </picture>
-</a>
+<section class="recupera puntos">
+  <div class="ancho">
+    <h2>Recupera el control con <span>AD Chile</span></h2>
+    <p class="bajada"><i>›</i><b>20 años de experiencia</b> asesorando a empresas.<br><i>›</i><b>Sin promesas a ciegas,</b> el ahorro se cuantifica en tu diagnóstico.</p>
+    <div class="items">
+      <div class="item"><svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><div><b>Cumplimiento óptimo, mes a mes</b><span>Formularios bien declarados bajo la norma legal vigente, F29 y F22 al día, cifras reales.</span></div></div>
+      <div class="item"><svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><div><b>Un contador que sí responde</b><span>Sabemos que la mayoría desaparece justo cuando más los necesitas. Aquí tienes respuesta real ante cualquier duda o requerimiento tributario.</span></div></div>
+      <div class="item"><svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><div><b>Decisiones acompañadas</b><span>AD Chile te acompaña para que decidas basado en tus números, no a ciegas, conociendo el efecto tributario antes de actuar, no lamentándolo en abril.</span></div></div>
+      <div class="item"><svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><div><b>Beneficios tributarios a tu favor</b><span>Velamos por que tu empresa y sus socios aprovechen los beneficios que la ley permite.</span></div></div>
+    </div>
+    <div class="centro"><a class="pildora wa" href="#">SOLICITA TU DIAGNÓSTICO TRIBUTARIO</a></div>
+  </div>
+</section>
 
 <section class="texto" id="servicios">
   <div class="ancho">
@@ -193,16 +241,22 @@ footer .creditos a{color:#fff;text-decoration:underline}
   <div class="ancho"><h2>Así de fácil es comenzar a trabajar con AD Chile, Sólo 3 pasos</h2></div>
 </section>
 
-<a class="banner wa" href="#" aria-label="Solicita una reunión">
-  <picture>
-    <source media="(max-width:749px)" srcset="pasos-cel.webp">
-    <img src="pasos-pc.webp" width="2048" height="1000" loading="lazy" alt="1. Contáctanos: agenda una reunión sin compromiso. 2. Recibe tu propuesta. 3. Comienza a trabajar con nosotros.">
-  </picture>
-</a>
+<section class="tres-pasos">
+  <div class="ancho">
+    <ol>
+      <li><div class="cab"><span class="num">1</span><b>Contáctanos</b></div><p>Agenda una reunión sin compromiso y cuéntanos en qué podemos ayudarte.</p></li>
+      <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg>
+      <li><div class="cab"><span class="num">2</span><b>Recibe tu propuesta</b></div><p>Después de la reunión, te enviaremos toda la información que necesitas: qué servicio se ajusta a tu caso, cómo funciona y qué incluye.</p></li>
+      <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg>
+      <li><div class="cab"><span class="num">3</span><b>Comienza a trabajar con nosotros</b></div><p>Activa el servicio que necesites, nosotros nos hacemos cargo. Tú te dedicas a hacer crecer tu empresa.</p></li>
+    </ol>
+    <div class="centro"><a class="pildora wa" href="#">SOLICITA UNA REUNIÓN</a></div>
+  </div>
+</section>
 
 <section class="porque" id="nosotros">
   <div class="ancho">
-    <div class="foto"><img src="adolfo.webp" width="800" height="1001" loading="lazy" alt="Adolfo Gómez, Contador Auditor Tributario"></div>
+    <div class="foto"><img src="adolfo.webp" width="800" height="1066" loading="lazy" alt="Adolfo Gómez, Contador Auditor Tributario"></div>
     <div class="txt">
       <h2>¿Porqué elegirnos?</h2>
       <p>Adolfo Gómez es Contador Auditor Tributario, con <strong>20 años de experiencia</strong> y su propia historia como dueño de empresa: sabe lo que se siente estar del otro lado, y que un contador no solo registra números, los analiza, y en base a eso te ayuda a decidir.</p>
