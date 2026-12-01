@@ -118,7 +118,12 @@ header nav a.on:hover{text-decoration:none}
 .caso{background:var(--gris);border-radius:24px;padding:24px 22px 30px}
 .caso h3{font-size:22px;margin-bottom:14px}
 .caso p{font-size:15px;line-height:1.8}
-@media(max-width:749px){.casos h2{font-size:31px;margin-bottom:26px}.casos .lista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:15px;padding:0 15px 8px;margin:0 -15px}.caso{flex:0 0 86%;scroll-snap-align:center}}
+@media(max-width:749px){.casos h2{font-size:31px;margin-bottom:26px}.casos .lista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:15px;padding:0 15px 8px;margin:0 -15px}.caso{flex:0 0 86%;scroll-snap-align:center}.casos .lista{scrollbar-width:none}.casos .lista::-webkit-scrollbar{display:none}.casos .ctrl{display:flex}}
+.ctrl{display:none;align-items:center;justify-content:center;gap:14px;margin-top:16px}
+.ctrl button{background:none;border:0;font-size:38px;line-height:1;color:var(--texto);cursor:pointer;width:44px;height:44px}
+.puntitos{display:flex;gap:8px}
+.puntitos span{width:8px;height:8px;border-radius:50%;background:rgba(18,18,18,.2);transition:background .2s}
+.puntitos span.on{background:var(--azul)}
 /* faq */
 .faq{padding:20px 0 40px;text-align:center}
 .faq h2{font-size:calc(2.4rem*1.13);margin-bottom:28px}
@@ -259,7 +264,7 @@ footer .creditos a{color:#fff;text-decoration:underline}
 
 <section class="porque" id="nosotros">
   <div class="ancho">
-    <div class="foto"><img src="adolfo.webp" width="800" height="1066" loading="lazy" alt="Adolfo Gómez, Contador Auditor Tributario"></div>
+    <div class="foto"><img src="adolfo.webp" width="800" height="1066" alt="Adolfo Gómez, Contador Auditor Tributario"></div>
     <div class="txt">
       <h2>¿Porqué elegirnos?</h2>
       <p>Adolfo Gómez es Contador Auditor Tributario, con <strong>20 años de experiencia</strong> y su propia historia como dueño de empresa: sabe lo que se siente estar del otro lado, y que un contador no solo registra números, los analiza, y en base a eso te ayuda a decidir.</p>
@@ -281,6 +286,7 @@ footer .creditos a{color:#fff;text-decoration:underline}
       <div class="caso"><h3>Capsulab Ltda.</h3><p>Empresa de eventos, con cuentas como Cencosud y Netflix, entre otras. Calculamos mensualmente sus sueldos, gestionamos contratos por faena, presentamos la documentación laboral y apoyamos al área de finanzas junto a su gerente. Cliente hace más de 6 años.</p></div>
       <div class="caso"><h3>Cleanperfect Ltda.</h3><p>Empresa del rubro del aseo y servicios transitorios.<br>Su dueña, a pesar de ser contadora de profesión, trabaja con nosotros hace más de 4 años, planificando sus impuestos y obteniendo los beneficios tributarios que le corresponden.</p></div>
     </div>
+    <div class="ctrl"><button class="ant" aria-label="Anterior">‹</button><div class="puntitos"></div><button class="sig" aria-label="Siguiente">›</button></div>
   </div>
 </section>
 
@@ -318,9 +324,9 @@ footer .creditos a{color:#fff;text-decoration:underline}
   <p><b>AD Chile Asesorías y Consultorías Tributarias</b><br><em>Gerencia de contabilidad externa para empresas,</em> Fundada por Adolfo Gómez, con 20 años de experiencia en el rubro.</p>
   <p><b>Atención online</b> en todo Chile</p>
   <p><b>Atención presencial:</b><br>📍 Santiago — Av. Nueva Providencia 1881, Of. 1201<br>📍 Concepción — O'Higgins 236, Of. 709</p>
-  <p>+56 9 6192 3468<br><a class="mail" href="mailto:contacto@adchileasesorias.cl">contacto@adchileasesorias.cl</a><br>Instagram: @adchileasesorias</p>
+  <p>+56 9 6192 3468<br><a class="mail" href="mailto:contacto@adchileasesorias.cl">contacto@adchileasesorias.cl</a><br>Instagram: <a href="https://www.instagram.com/adchileasesorias" target="_blank" rel="noopener">@adchileasesorias</a></p>
   <p><b>Horario de atención:</b><br>Lunes a viernes: 08:00 a 20:00 hrs<br>Sábados: 09:00 a 14:00 hrs</p>
-  <p style="margin-top:34px">Síguenos en Instagram</p>
+  <p style="margin-top:34px"><a href="https://www.instagram.com/adchileasesorias" target="_blank" rel="noopener">Síguenos en Instagram</a></p>
   <a class="ig" href="https://www.instagram.com/adchileasesorias" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.2.8-.4.4-.6.7-.8 1.2-.2.4-.3 1-.4 2.1C2.7 8.5 2.7 8.9 2.7 12s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.2.4.4.7.6 1.2.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.2-.8.4-.4.6-.7.8-1.2.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.2-.4-.4-.7-.6-1.2-.8-.4-.2-1-.3-2.1-.4C15.5 4 15.1 4 12 4zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8.1a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zm6.2-8.3a1.1 1.1 0 1 1-2.3 0 1.1 1.1 0 0 1 2.3 0z"/></svg></a>
   <div class="creditos">© 2026, AD CHILE · Sitio desarrollado por <a href="https://solismedia.cl" target="_blank" rel="noopener">Solís Media</a></div>
 </footer>
@@ -341,6 +347,12 @@ document.getElementById('form').onsubmit=e=>{
   e.preventDefault();const f=e.target;
   window.open(wa(`Hola, soy ${f.nombre.value} (${f.tel.value}${f.correo.value?', '+f.correo.value:''}).\n${f.msg.value}`),'_blank');
 };
+const L=document.querySelector('.casos .lista'),cs=[...L.children],P=document.querySelector('.puntitos');
+cs.forEach(()=>P.appendChild(document.createElement('span')));
+const act=()=>{const w=cs[0].offsetWidth+15,i=Math.round(L.scrollLeft/w);[...P.children].forEach((d,k)=>d.classList.toggle('on',k===i));return i};
+L.addEventListener('scroll',act,{passive:true});act();
+const ir=d=>{const i=Math.max(0,Math.min(cs.length-1,act()+d));L.scrollTo({left:cs[i].offsetLeft-L.offsetLeft-(L.offsetWidth-cs[i].offsetWidth)/2,behavior:'smooth'})};
+document.querySelector('.ctrl .ant').onclick=()=>ir(-1);document.querySelector('.ctrl .sig').onclick=()=>ir(1);
 </script>
 </body>
 </html>
