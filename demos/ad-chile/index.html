@@ -17,7 +17,10 @@ html{scroll-behavior:smooth}
 body{font-family:Poppins,sans-serif;background:#fff;color:var(--suave);line-height:1.8;font-size:17px;letter-spacing:.06rem}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--texto);letter-spacing:.06rem;line-height:1.2}
+h1,h2,h3{font-family:Poppins,sans-serif;font-weight:800;color:var(--azul);letter-spacing:0;line-height:1.2}
+h3{font-weight:700;font-size:18px;line-height:1.35}
+:root{--h2:clamp(26px,3.2vw,40px)}
+h1,h2{text-wrap:balance}
 .ancho{max-width:1400px;margin:0 auto;padding:0 50px}
 @media(max-width:749px){.ancho{padding:0 15px}}
 .demo{background:#121212;color:#fff;font-size:12px;text-align:center;padding:6px 12px;letter-spacing:0;line-height:1.5}
@@ -72,7 +75,7 @@ header nav a.on:hover{text-decoration:none}
 @media(max-width:749px){.portada .etiqueta .largo{display:none}.portada .temporada h1{font-size:27px}.portada .revisar{grid-template-columns:1fr;max-width:260px;margin:0 auto 20px;text-align:left}.portada .revisar li{font-size:14px}.portada .temporada .boton{text-align:center}.portada .etiqueta{margin-bottom:12px}}
 /* recupera el control */
 .recupera{background:#F4F5FA;padding:70px 0 72px}
-.recupera h2{font-family:Poppins,sans-serif;font-weight:800;color:var(--azul);text-align:center;font-size:clamp(26px,3.2vw,42px);letter-spacing:0;line-height:1.2}
+.recupera h2{text-align:center;font-size:var(--h2)}
 .recupera h2 span{color:var(--naranjo);white-space:nowrap}
 .sellos{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px auto 44px}
 .sellos span{background:#fff;border:1px solid #E3E5F0;border-radius:999px;padding:8px 18px;font-size:15px;line-height:1.4;color:var(--suave)}
@@ -84,7 +87,7 @@ header nav a.on:hover{text-decoration:none}
 .beneficios .ico{width:54px;height:54px;border-radius:16px;background:var(--azul);display:grid;place-items:center}
 .beneficios .ico svg{width:28px;height:28px;fill:none;stroke:var(--naranjo);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .beneficios small{font-weight:800;font-size:28px;line-height:1;color:#E6E8F2;letter-spacing:0}
-.beneficios h3{font-family:Poppins,sans-serif;font-weight:700;font-size:18px;line-height:1.35;color:var(--azul);letter-spacing:0;margin-bottom:8px}
+.beneficios h3{margin-bottom:8px}
 .beneficios p{font-size:15px;line-height:1.6}
 @media(max-width:1000px){.beneficios{grid-template-columns:1fr 1fr}}
 @media(max-width:749px){.recupera{padding:40px 0 44px}.sellos{margin:16px 0 26px;gap:8px}.sellos span{font-size:13px;padding:7px 14px;text-align:center}.beneficios{grid-template-columns:1fr;gap:14px;margin-bottom:28px;padding:0 6px}.beneficios article{padding:20px 18px 22px;display:grid;grid-template-columns:auto 1fr;column-gap:14px}.beneficios .top{grid-row:span 2;margin:0}.beneficios small{display:none}.beneficios .ico{width:46px;height:46px;border-radius:14px}.beneficios h3{font-size:16.5px;margin-bottom:4px}.beneficios p{font-size:14px}.recupera .pildora{font-size:13px;padding:9px 18px}}
@@ -92,46 +95,46 @@ header nav a.on:hover{text-decoration:none}
 .tres-pasos{padding:24px 0 70px}
 .tres-pasos ol{list-style:none;display:flex;align-items:center;gap:22px;max-width:1300px;margin:0 auto 46px}
 .tres-pasos li{flex:1;align-self:stretch;background:var(--azul);color:#fff;border-radius:20px;padding:34px 22px 40px;display:flex;flex-direction:column}
-.tres-pasos .cab{display:flex;align-items:center;justify-content:center;gap:14px;min-height:118px;margin-bottom:26px}
+.tres-pasos .cab{display:flex;align-items:center;justify-content:center;gap:14px;min-height:96px;margin-bottom:18px}
 .tres-pasos .num{flex:none;width:44px;height:44px;border-radius:50%;border:2.5px solid var(--naranjo);color:var(--naranjo);display:grid;place-items:center;font-size:24px;line-height:1}
-.tres-pasos .cab b{font-weight:800;font-size:29px;line-height:1.25;text-align:center}
+.tres-pasos .cab b{font-weight:800;font-size:24px;line-height:1.25;text-align:center}
 .tres-pasos li p{text-align:center;font-size:17px;line-height:1.6;color:rgba(255,255,255,.95)}
 .flecha{width:34px;height:34px;flex:none;fill:none;stroke:var(--azul);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:749px){.tres-pasos{padding:4px 0 36px}.tres-pasos ol{flex-direction:column;gap:6px;margin-bottom:20px}.tres-pasos li{width:100%;padding:14px 14px 16px;border-radius:10px}.tres-pasos .cab{min-height:0;margin-bottom:6px;position:relative;justify-content:center}.tres-pasos .num{position:absolute;left:0;top:-2px;width:26px;height:26px;font-size:15px;border-width:1.5px}.tres-pasos .cab b{font-size:19px;padding:0 26px}.tres-pasos li p{font-size:14px;line-height:1.5}.flecha{width:16px;height:16px;transform:rotate(90deg);stroke-width:4}.tres-pasos .pildora{font-size:13px;padding:7px 40px;border-radius:6px}}
 /* texto enriquecido */
 .texto{text-align:center;padding:40px 0 52px}
-.texto h2{font-size:calc(2.4rem*1.13);margin-bottom:24px}
+.texto h2{font-size:var(--h2);margin-bottom:24px}
 .texto p{max-width:1150px;margin:0 auto 14px}
-@media(max-width:749px){.texto h2{font-size:31px}.texto{padding:36px 0 40px}}
+@media(max-width:749px){.texto h2{font-size:26px}.texto{padding:36px 0 40px}}
 /* servicios */
 .servicios{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:12px 0 60px}
-.servicio{background:#fff;border-radius:60px;box-shadow:0 0 14px 4px rgba(0,0,0,.08);padding:30px 34px 34px;text-align:center;text-decoration:none;display:flex;flex-direction:column;align-items:center;transition:transform .2s}
+.servicio{background:#fff;border-radius:22px;box-shadow:0 10px 30px rgba(5,13,99,.07);border-top:4px solid var(--azul);padding:30px 34px 34px;text-align:center;text-decoration:none;display:flex;flex-direction:column;align-items:center;transition:transform .2s}
 .servicio:hover{transform:translateY(-4px)}
 .servicio img{width:70px;height:70px;margin-bottom:40px}
-.servicio h3{font-family:Poppins,sans-serif;font-weight:700;font-size:18px;color:var(--texto);line-height:1.35;margin-bottom:6px}
-.servicio p{font-size:15.5px;line-height:1.55}
+.servicio h3{margin-bottom:6px}
+.servicio p{font-size:15px;line-height:1.6}
 @media(max-width:749px){.servicios{grid-template-columns:1fr;gap:18px;padding:0 10px 40px}.servicio{padding:50px 24px 40px}}
 .pasos-titulo{text-align:center;padding:0 0 28px}
-.pasos-titulo h2{font-size:calc(2.4rem*1.13)}
-@media(max-width:749px){.pasos-titulo h2{font-size:27px}.pasos-titulo{padding-bottom:16px}}
+.pasos-titulo h2{font-size:var(--h2)}
+@media(max-width:749px){.pasos-titulo h2{font-size:26px}.pasos-titulo{padding-bottom:16px}}
 /* por qué */
-.porque{padding:80px 0 60px}
+.porque{padding:50px 0 60px}
 .porque .ancho{display:grid;grid-template-columns:1fr 2fr;gap:60px;align-items:center}
 .porque .foto img{border-radius:12px;width:100%;max-width:310px}
 .porque .txt{text-align:center;max-width:720px}
-.porque h2{font-size:calc(2.4rem*1.13);margin-bottom:24px}
+.porque h2{font-size:var(--h2);margin-bottom:24px}
 .porque p{margin-bottom:12px}
 .porque strong{color:var(--texto)}
 .porque ul{list-style-position:inside;margin-top:24px}
-@media(max-width:749px){.porque{padding:0 0 40px}.porque .ancho{grid-template-columns:1fr;gap:0;padding:0 15px}.porque .foto img{max-width:none;border-radius:0}.porque .foto{margin:0 -15px}.porque .txt{background:#fff;border-radius:12px 12px 0 0;margin:-20px 10px 0;position:relative;padding:12px 8px 0}.porque h2{font-size:31px}}
+@media(max-width:749px){.porque{padding:0 0 40px}.porque .ancho{grid-template-columns:1fr;gap:0;padding:0 15px}.porque .foto img{max-width:none;border-radius:0}.porque .foto{margin:0 -15px}.porque .txt{background:#fff;border-radius:12px 12px 0 0;margin:-20px 10px 0;position:relative;padding:12px 8px 0}.porque h2{font-size:26px}}
 /* casos */
 .casos{padding:30px 0 70px;text-align:center}
-.casos h2{font-size:calc(2.4rem*1.13);margin-bottom:40px}
+.casos h2{font-size:var(--h2);margin-bottom:40px}
 .casos .lista{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
 .caso{background:var(--gris);border-radius:24px;padding:24px 22px 30px}
-.caso h3{font-size:22px;margin-bottom:14px}
-.caso p{font-size:15px;line-height:1.8}
-@media(max-width:749px){.casos h2{font-size:31px;margin-bottom:26px}.casos .lista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:15px;padding:0 15px 8px;margin:0 -15px}.caso{flex:0 0 86%;scroll-snap-align:center}.casos .lista{scrollbar-width:none}.casos .lista::-webkit-scrollbar{display:none}.casos .ctrl{display:flex}}
+.caso h3{margin-bottom:10px}
+.caso p{font-size:15px;line-height:1.6}
+@media(max-width:749px){.casos h2{font-size:26px;margin-bottom:26px}.casos .lista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:15px;padding:0 15px 8px;margin:0 -15px}.caso{flex:0 0 86%;scroll-snap-align:center}.casos .lista{scrollbar-width:none}.casos .lista::-webkit-scrollbar{display:none}.casos .ctrl{display:flex}}
 .ctrl{display:none;align-items:center;justify-content:center;gap:14px;margin-top:16px}
 .ctrl button{background:none;border:0;font-size:38px;line-height:1;color:var(--texto);cursor:pointer;width:44px;height:44px}
 .puntitos{display:flex;gap:8px}
@@ -139,30 +142,30 @@ header nav a.on:hover{text-decoration:none}
 .puntitos span.on{background:var(--azul)}
 /* faq */
 .faq{padding:20px 0 40px;text-align:center}
-.faq h2{font-size:calc(2.4rem*1.13);margin-bottom:28px}
+.faq h2{font-size:var(--h2);margin-bottom:28px}
 .faq .lista{max-width:1000px;margin:0 auto;display:grid;gap:10px;text-align:left}
 details{background:var(--azul);border-radius:6px;color:#fff}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 20px;font-weight:700;font-size:17px;line-height:1.7}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"❯";font-size:16px;transition:transform .25s;flex:none}
 details[open] summary::after{transform:rotate(90deg)}
-details .resp{padding:0 20px 18px;font-size:15.5px;line-height:1.7}
+details .resp{padding:0 20px 18px;font-size:15px;line-height:1.7}
 details .resp p{margin-bottom:10px}
 .priv{text-align:center;padding:30px 0}
 .priv a{font-size:15px;color:var(--texto);text-decoration:none}
 .priv a:hover{text-decoration:underline}
-@media(max-width:749px){.faq h2{font-size:31px}summary{font-size:16px}.faq .lista{padding:0 10px}}
+@media(max-width:749px){.faq h2{font-size:26px}summary{font-size:16px}.faq .lista{padding:0 10px}}
 /* contacto */
 .contacto{padding:40px 0 10px;text-align:center}
-.contacto h2{font-size:calc(2.4rem*1.13);margin-bottom:36px}
+.contacto h2{font-size:var(--h2);margin-bottom:36px}
 form{max-width:834px;margin:0 auto;display:grid;gap:23px;text-align:left}
 input,textarea{font:inherit;font-size:17px;letter-spacing:.06rem;color:var(--texto);border:1px solid rgba(18,18,18,.55);border-radius:6px;padding:12px 22px;width:100%;background:#fff}
 input:focus,textarea:focus{outline:2px solid var(--azul);outline-offset:1px}
 input::placeholder,textarea::placeholder{color:rgba(18,18,18,.75)}
 textarea{min-height:117px;resize:vertical}
-form button{font:inherit;font-weight:700;font-size:17px;letter-spacing:.1rem;background:var(--azul);color:#fff;border:0;border-radius:6px;padding:13px;cursor:pointer}
-form button:hover{background:var(--azul-2)}
-@media(max-width:749px){.contacto h2{font-size:31px}form{padding:0 10px}}
+form button{font:inherit;font-size:17px;letter-spacing:.04rem;background:var(--naranjo);color:#fff;border:0;border-radius:999px;padding:12px;cursor:pointer}
+form button:hover{background:#ff7a1f}
+@media(max-width:749px){.contacto h2{font-size:26px}form{padding:0 10px}}
 /* pie */
 .ola{display:block;width:100%;height:90px;margin-top:20px}
 footer{background:var(--azul);color:#fff;text-align:center;padding:30px 15px 60px;font-size:17px}
@@ -339,7 +342,7 @@ footer .creditos a{color:#fff;text-decoration:underline}
       <input name="tel" type="tel" placeholder="Teléfono" aria-label="Teléfono" required autocomplete="tel">
       <input name="correo" type="email" placeholder="Correo" aria-label="Correo" autocomplete="email">
       <textarea name="msg" placeholder="¿En que podemos ayudarte?" aria-label="¿En qué podemos ayudarte?" required></textarea>
-      <button type="submit">Enviar</button>
+      <button type="submit">ENVIAR</button>
     </form>
   </div>
 </section>
