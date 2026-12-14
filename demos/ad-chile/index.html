@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AD CHILE · Gerencia de contabilidad externa para empresas</title>
 <meta name="description" content="Asesoría tributaria y contable para empresas. Gerencia de contabilidad externa fundada por Adolfo Gómez, contador con 20 años de experiencia. Santiago, Concepción y online en todo Chile.">
-<meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -170,6 +169,9 @@ input::placeholder,textarea::placeholder{color:rgba(18,18,18,.75)}
 textarea{min-height:117px;resize:vertical}
 form button{font:inherit;font-size:17px;letter-spacing:.04rem;background:var(--naranjo);color:#fff;border:0;border-radius:999px;padding:12px;cursor:pointer}
 form button:hover{background:#ff7a1f}
+form button:disabled{opacity:.6;cursor:wait}
+form .trampa{position:absolute;left:-9999px;width:1px;height:1px}
+form .aviso{text-align:center;color:var(--texto)}form .aviso:empty{display:none}
 @media(max-width:749px){.contacto h2{font-size:26px}form{padding:0 10px}}
 /* pie */
 .ola{display:block;width:100%;height:90px;margin-top:20px}
@@ -202,8 +204,6 @@ body{font-size:15.5px;line-height:1.65;letter-spacing:.03rem}
 </style>
 </head>
 <body>
-
-<div class="demo">Vista previa preparada por <a href="https://solismedia.cl" target="_blank" rel="noopener">Solís Media</a> · el WhatsApp es de prueba</div>
 
 <div class="franja">GERENCIA DE CONTABILIDAD EXTERNA PARA EMPRESAS<span class="extra"><i> · </i>ASESORÍA TRIBUTARIA<i> · </i>RRHH</span></div>
 
@@ -297,7 +297,7 @@ body{font-size:15.5px;line-height:1.65;letter-spacing:.03rem}
 </section>
 
 <section class="pasos-titulo">
-  <div class="ancho"><h2>Así de fácil es comenzar a trabajar con AD Chile, Sólo 3 pasos</h2></div>
+  <div class="ancho"><h2>Así de fácil es comenzar a trabajar con AD Chile: solo 3 pasos</h2></div>
 </section>
 
 <section class="tres-pasos">
@@ -315,12 +315,12 @@ body{font-size:15.5px;line-height:1.65;letter-spacing:.03rem}
   <div class="ancho">
     <div class="foto"><img src="adolfo.webp" width="800" height="1066" alt="Adolfo Gómez, Contador Auditor Tributario"></div>
     <div class="txt">
-      <h2>¿Porqué elegirnos?</h2>
+      <h2>¿Por qué elegirnos?</h2>
       <p>Adolfo Gómez es Contador Auditor Tributario, con <strong>20 años de experiencia</strong> y su propia historia como dueño de empresa: sabe lo que se siente estar del otro lado, y que un contador no solo registra números, los analiza, y en base a eso te ayuda a decidir.</p>
       <p>Por eso funciona como tu Gerencia de Contabilidad Externa: toma el desarrollo completo de tu área tributaria y contable. Tú diriges la empresa; él se hace cargo de su cumplimiento.</p>
       <ul>
         <li><strong>Se hace cargo de todo, no solo de tus impuestos: </strong><em>Tributario, laboral y más, todo en un mismo lugar.</em></li>
-        <li><strong>Experiencia real en distintos rubros </strong><em>Servicios de aseo, comercializadoras, restaurantes, salud, eventos entre otros sabe, cómo tributa cada uno.</em></li>
+        <li><strong>Experiencia real en distintos rubros </strong><em>Servicios de aseo, comercializadoras, restaurantes, salud y eventos, entre otros. Sabe cómo tributa cada uno.</em></li>
         <li><strong>Cercanía y respuesta a tiempo</strong><br>Habla claro, sin tecnicismos innecesarios, y responde rápido para que tomes decisiones informadas</li>
       </ul>
     </div>
@@ -357,9 +357,11 @@ body{font-size:15.5px;line-height:1.65;letter-spacing:.03rem}
     <form id="form">
       <input name="nombre" placeholder="Nombre y Apellido" aria-label="Nombre y Apellido" required autocomplete="name">
       <input name="tel" type="tel" placeholder="Teléfono" aria-label="Teléfono" required autocomplete="tel">
-      <input name="correo" type="email" placeholder="Correo" aria-label="Correo" autocomplete="email">
-      <textarea name="msg" placeholder="¿En que podemos ayudarte?" aria-label="¿En qué podemos ayudarte?" required></textarea>
+      <input name="correo" type="email" placeholder="Correo" aria-label="Correo" required autocomplete="email">
+      <textarea name="msg" placeholder="¿En qué podemos ayudarte?" aria-label="¿En qué podemos ayudarte?" required></textarea>
+      <input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit">ENVIAR</button>
+      <p class="aviso" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
@@ -385,16 +387,31 @@ body{font-size:15.5px;line-height:1.65;letter-spacing:.03rem}
 </a>
 
 <script>
-// Número de WhatsApp (de prueba: Solís Media). Cambiar por el de AD Chile al publicar.
-const WSP='56953241997';
+// WhatsApp de AD Chile
+const WSP='56961923468';
+// Correo que recibe el formulario (servicio FormSubmit)
+const CORREO='contacto@adchileasesorias.cl';
 const wa=t=>'https://wa.me/'+WSP+'?text='+encodeURIComponent(t);
 document.querySelectorAll('.wa').forEach(a=>{
   a.href=wa(a.dataset.msg||'Hola, quiero solicitar una reunión con AD Chile');
   a.target='_blank';a.rel='noopener';
 });
-document.getElementById('form').onsubmit=e=>{
-  e.preventDefault();const f=e.target;
-  window.open(wa(`Hola, soy ${f.nombre.value} (${f.tel.value}${f.correo.value?', '+f.correo.value:''}).\n${f.msg.value}`),'_blank');
+document.getElementById('form').onsubmit=async e=>{
+  e.preventDefault();
+  const f=e.target,b=f.querySelector('button'),av=f.querySelector('.aviso'),v=n=>f.elements[n].value.trim();
+  if(v('web'))return; // trampa para robots
+  b.disabled=true;b.textContent='ENVIANDO…';av.textContent='';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/'+CORREO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({Nombre:v('nombre'),Teléfono:v('tel'),email:v('correo'),Mensaje:v('msg'),_subject:'Nuevo contacto desde la web: '+v('nombre'),_template:'table'})});
+    const d=await r.json();
+    if(!r.ok||String(d.success)!=='true')throw 0;
+    f.reset();av.textContent='¡Gracias! Recibimos tu mensaje y te responderemos pronto.';
+  }catch(_){
+    av.textContent='No pudimos enviar tu mensaje. ';
+    const a=document.createElement('a');a.target='_blank';a.rel='noopener';a.textContent='Envíalo por WhatsApp';
+    a.href=wa(`Hola, soy ${v('nombre')} (${v('tel')}, ${v('correo')}).\n${v('msg')}`);av.append(a);
+  }finally{b.disabled=false;b.textContent='ENVIAR'}
 };
 const L=document.querySelector('.casos .lista'),cs=[...L.children],P=document.querySelector('.puntitos');
 cs.forEach(()=>P.appendChild(document.createElement('span')));
