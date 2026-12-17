@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="facebook-domain-verification" content="y1i5mitkh78ijxw6n1nq6stv93n34k" />
 <title>Solís Media | Presencia digital para tu marca</title>
 <meta name="description" content="Sitios web, tiendas online, anuncios, edición de video y automatizaciones para que más gente te encuentre, conozca lo que haces y te elija.">
 <meta property="og:title" content="Solís Media">
@@ -433,8 +434,26 @@ body{margin:0;background:#fff;font-family:'Poppins',sans-serif}
 }
 
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1480588286786846');
+fbq('track','PageView');
+document.addEventListener('click',function(ev){
+  var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;
+  var h=a.getAttribute('href')||'';
+  if(h.indexOf('wa.me')>-1||h.indexOf('api.whatsapp.com')>-1){fbq('track','Contact',{method:'whatsapp'});}
+  else if(h.indexOf('mailto:')===0){fbq('track','Contact',{method:'email'});}
+},true);
+</script>
+<!-- End Meta Pixel -->
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1480588286786846&ev=PageView&noscript=1"/></noscript>
 <div class="wp-block-group alignfull sm-page">
 <div class="wp-block-group sm-navwrap">
 <p class="sm-logo">SOLÍS <em>MEDIA</em></p>
